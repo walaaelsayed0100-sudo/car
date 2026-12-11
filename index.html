@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>معرض الطريق</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;800&display=swap">
+<style>
+/* RTL dark showroom: floating glass nav, spotlight hero, soft cards. Single dark look by design */
+:root{color-scheme:dark;--bg:#080b12;--surface:#111623;--raise:#171e2f;--fg:#eef2fb;--muted:#98a3bb;--line:#ffffff17;--accent:#4d7cff;--accent2:#35d0e8;--on-accent:#050a18;
+--body:'Alexandria','Cairo',Tahoma,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:300 15px/1.8 var(--body);direction:rtl}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.wrap{max-width:1100px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{margin:0;font-weight:800;line-height:1.4;text-wrap:balance}h2{font-size:clamp(1.6rem,4vw,2.3rem);margin-bottom:10px}h3{font-size:1.05rem;font-weight:600}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;padding-block:10px}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:10px 20px;border:1px solid var(--line);border-radius:22px;background:#111623cc;backdrop-filter:blur(14px)}
+nav b{font-weight:800;font-size:1.1rem;margin-inline-end:auto}nav a{color:var(--muted);text-decoration:none;transition:color .2s}nav a:hover{color:var(--fg)}
+.top{position:relative;overflow:hidden;background:radial-gradient(60% 55% at 50% 85%,#4d7cff40,transparent 70%),radial-gradient(40% 40% at 85% 10%,#35d0e826,transparent 70%)}
+.hero{padding-block:48px 0;text-align:center}
+.hero h1{font-size:clamp(2.1rem,6.5vw,4rem);max-width:18ch;margin-inline:auto;background:linear-gradient(180deg,#fff 40%,#9db4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:48ch;margin:14px auto 22px;color:var(--muted);font-size:1.05rem}
+.btn{display:inline-block;border:0;border-radius:99px;background:linear-gradient(100deg,var(--accent),var(--accent2));color:var(--on-accent);font:600 .92rem var(--body);padding:10px 22px;min-height:44px;cursor:pointer;text-decoration:none}
+.floor{display:block;width:100%;max-width:760px;margin:26px auto 0;filter:drop-shadow(0 18px 24px #000a)}
+.road{height:2px;background:linear-gradient(90deg,transparent,var(--accent2),transparent)}
+section{padding-block:72px 0;scroll-margin-top:80px}section>p{color:var(--muted);margin:0 0 22px}
+.filters{display:inline-flex;flex-wrap:wrap;gap:4px;margin-bottom:24px;padding:5px;background:var(--surface);border:1px solid var(--line);border-radius:28px}
+.filters button{font:400 .9rem var(--body);min-height:44px;padding:6px 20px;border-radius:99px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--fg);color:var(--bg);font-weight:600}
+.cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.car{background:linear-gradient(170deg,var(--raise),var(--surface) 60%);border:1px solid var(--line);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.car>svg{width:100%;height:auto;padding:14px 6px 6px;border-radius:16px;background:radial-gradient(65% 55% at 50% 80%,#ffffff1a,transparent)}
+.car p{margin:0;color:var(--muted);font-size:.85rem}
+.car .price{color:var(--fg);font-weight:800;font-size:1.4rem}
+.car div{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--fg)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:24px;min-width:0}
+label{display:block;font-weight:400;margin-bottom:14px}
+input,select{display:block;width:100%;margin-top:6px;min-height:48px;padding:8px 14px;font:inherit;color:var(--fg);background:var(--bg);border:1px solid #5d6884;border-radius:14px}
+:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.result{display:flex;flex-direction:column;justify-content:center;text-align:center;gap:6px;background:radial-gradient(80% 70% at 50% 40%,#4d7cff3d,transparent),var(--surface)}
+.result strong{font-weight:800;font-size:clamp(2rem,6vw,3rem);color:var(--accent2)}
+pre{white-space:pre-wrap;font:inherit;background:var(--bg);border:1px dashed #5d6884;padding:12px;border-radius:14px}
+footer{margin-top:80px;border-top:1px solid var(--line);color:var(--muted);padding-block:28px;text-align:center}
+.floor{animation:drive 1.6s cubic-bezier(.2,.8,.2,1) both}
+.floor use{animation:bounce .5s ease-in-out infinite alternate}
+.spokes{animation:spin .4s linear infinite}
+.car .spokes{animation-play-state:paused}.car:hover .spokes{animation-play-state:running}
+.road{background-size:50% 100%;animation:road 2.4s linear infinite}
+.hero h1,.hero p,.hero .btn{animation:rise .7s ease-out both}.hero p{animation-delay:.15s}.hero .btn{animation-delay:.3s}
+.in{animation:rise .6s ease-out backwards}
+.car{transition:transform .25s,box-shadow .25s}.car:hover{transform:translateY(-6px);box-shadow:0 22px 40px #0009;border-color:#4d7cff80}
+.car svg{transition:transform .35s}.car:hover svg{transform:translateX(-10px)}
+.btn,.filters button{transition:transform .15s,filter .15s}.btn:hover{filter:brightness(1.08)}.btn:active,.filters button:active{transform:scale(.96)}
+@keyframes drive{from{transform:translateX(110%)}}
+@keyframes bounce{to{transform:translateY(-1px)}}
+@keyframes spin{to{stroke-dashoffset:-31.4}}
+@keyframes road{to{background-position:200% 0}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,.car .spokes{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div dir="rtl" lang="ar">
+<div class="bar"><div class="wrap"><nav><b class="name"></b><a href="#cars">السيارات</a><a href="#finance">التقسيط</a><a href="#contact">تواصل معنا</a></nav></div></div>
+<header class="top">
+ <div class="wrap hero">
+  <h1>عربيتك الجاية مستنياك في المعرض</h1>
+  <p>اتفرج على المتاح، احسب القسط، واحجز ميعاد معاينة.</p>
+  <a class="btn" href="#cars">شوف السيارات</a>
+  <svg class="floor" viewBox="0 0 220 90" aria-hidden="true"><use href="#sedan" style="color:var(--accent)"/></svg>
+ </div>
+ <div class="road"></div>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe8ff"/><stop offset="1" stop-color="#1d2a44"/></linearGradient>
+  <g id="wheels"><circle cx="55" cy="68" r="17" fill="#080b12"/><circle cx="55" cy="68" r="14.5" fill="#12151d"/><circle cx="55" cy="68" r="9" fill="#c9d2e4"/><circle class="spokes" cx="55" cy="68" r="5" fill="none" stroke="#3a4358" stroke-width="7" stroke-dasharray="3 3.28"/><circle cx="55" cy="68" r="2.2" fill="#eef2fb"/><circle cx="168" cy="68" r="17" fill="#080b12"/><circle cx="168" cy="68" r="14.5" fill="#12151d"/><circle cx="168" cy="68" r="9" fill="#c9d2e4"/><circle class="spokes" cx="168" cy="68" r="5" fill="none" stroke="#3a4358" stroke-width="7" stroke-dasharray="3 3.28"/><circle cx="168" cy="68" r="2.2" fill="#eef2fb"/></g>
+ </defs>
+ <symbol id="sedan" viewBox="0 0 220 90"><path fill="currentColor" d="M8 66V55q2-8 14-9l40-8q26-20 50-21 30-1 52 18l32 8q16 4 16 14v9q-2 4-8 4H14q-6 0-6-4z"/><path fill="url(#shine)" d="M8 66V55q2-8 14-9l40-8q26-20 50-21 30-1 52 18l32 8q16 4 16 14v9q-2 4-8 4H14q-6 0-6-4z"/><path fill="url(#glass)" d="M72 37q20-15 39-15v15zm44-15q22 0 39 15h-39z"/><path fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1" d="M20 52H200"/><path fill="#fff6d5" d="M9 52q6-4 17-4l-3 6H9z"/><path fill="#ff4d5e" d="M199 48l11 3v6h-9z"/><use href="#wheels"/></symbol>
+ <symbol id="suv" viewBox="0 0 220 90"><path fill="currentColor" d="M8 66V51q2-8 14-9l32-5 20-21q4-4 12-4h82q12 0 18 10l12 20q14 3 14 14v10q-2 4-8 4H14q-6 0-6-4z"/><path fill="url(#shine)" d="M8 66V51q2-8 14-9l32-5 20-21q4-4 12-4h82q12 0 18 10l12 20q14 3 14 14v10q-2 4-8 4H14q-6 0-6-4z"/><path fill="url(#glass)" d="M62 37l17-18q2-2 6-2h30v20zm58-20h45q7 0 11 7l8 13h-64z"/><path fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1" d="M20 52H200"/><path fill="#fff6d5" d="M9 52q6-4 17-4l-3 6H9z"/><path fill="#ff4d5e" d="M199 48l11 3v6h-9z"/><use href="#wheels"/></symbol>
+ <symbol id="hatch" viewBox="0 0 220 90"><path fill="currentColor" d="M12 66V54q2-8 16-10l30-6q28-22 56-22h36q20 2 34 24l16 8q10 5 10 12v6q-2 4-8 4H18q-6 0-6-4z"/><path fill="url(#shine)" d="M12 66V54q2-8 16-10l30-6q28-22 56-22h36q20 2 34 24l16 8q10 5 10 12v6q-2 4-8 4H18q-6 0-6-4z"/><path fill="url(#glass)" d="M70 37q21-16 43-16v16zm48-16h30q14 2 25 16h-55z"/><path fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1" d="M20 52H200"/><path fill="#fff6d5" d="M9 52q6-4 17-4l-3 6H9z"/><path fill="#ff4d5e" d="M199 48l11 3v6h-9z"/><use href="#wheels"/></symbol>
+</svg>
+
+<main class="wrap">
+ <section id="cars">
+  <h2>السيارات المتاحة</h2>
+  <p>بيانات وأسعار توضيحية لحين إضافة سيارات المعرض الفعلية.</p>
+  <div class="filters" role="group" aria-label="نوع السيارة"></div>
+  <div class="cars"></div>
+ </section>
+
+ <section id="finance">
+  <h2>احسب قسطك</h2>
+  <div class="two">
+   <form class="panel" id="calc">
+    <label for="price">سعر السيارة (جنيه)<input id="price" type="number" min="0" step="5000" value="750000"></label>
+    <label for="down">المقدم (جنيه)<input id="down" type="number" min="0" step="5000" value="250000"></label>
+    <label for="years">مدة التقسيط<select id="years"><option value="1">سنة</option><option value="2">سنتين</option><option value="3" selected>3 سنين</option><option value="4">4 سنين</option><option value="5">5 سنين</option></select></label>
+    <label for="rate">الفايدة السنوية الثابتة %<input id="rate" type="number" min="0" step="0.5" value="15"></label>
+   </form>
+   <div class="panel result" aria-live="polite"><span>القسط الشهري التقريبي</span><strong id="monthly"></strong><span id="total"></span><small>حساب تقديري بنسبة مثال. الشروط الفعلية حسب جهة التمويل.</small></div>
+  </div>
+ </section>
+
+ <section id="contact">
+  <h2>احجز معاينة</h2>
+  <div class="two">
+   <form class="panel" id="book">
+    <label for="who">اسمك<input id="who" required></label>
+    <label for="want">السيارة<select id="want"></select></label>
+    <label for="day">اليوم المناسب<input id="day" type="date"></label>
+    <button class="btn">جهّز رسالة الحجز</button>
+    <div id="out" hidden><pre id="msg"></pre><button type="button" class="btn ghost" id="copy">انسخ الرسالة</button> <a class="btn" id="wa" target="_blank" rel="noopener" hidden>افتح واتساب</a></div>
+   </form>
+   <div class="panel"><h3>زورنا</h3><p id="addr"></p><p>المواعيد: <span id="hours"></span></p><p>واتساب: <bdi id="phone"></bdi></p></div>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap">© <span class="name"></span></div></footer>
+</div>
+
+<script>
+// ===== عدّل بيانات المعرض هنا =====
+const SHOP={name:"معرض الطريق",whatsapp:"",address:"اكتب عنوان المعرض هنا",hours:"اكتب مواعيد العمل هنا"};
+// whatsapp بالصيغة الدولية من غير + ، مثال الشكل: 2010XXXXXXXX
+const CARS=[
+ {n:"سيدان 1.6 أوتوماتيك",t:"sedan",y:2024,km:"18,000",p:850000,c:"#1f6f8b"},
+ {n:"سيدان 1.5 مانيوال",t:"sedan",y:2021,km:"64,000",p:560000,c:"#aab4c4"},
+ {n:"SUV عائلية 1.5 تربو",t:"suv",y:2025,km:"0",p:1450000,c:"#b23a30"},
+ {n:"SUV مدمجة 1.6",t:"suv",y:2022,km:"42,000",p:980000,c:"#2f7d55"},
+ {n:"هاتشباك 1.4",t:"hatch",y:2023,km:"27,000",p:640000,c:"#d08a00"},
+ {n:"هاتشباك 1.2 اقتصادية",t:"hatch",y:2020,km:"81,000",p:430000,c:"#4a5a9a"}];
+// ====================================
+const $=s=>document.querySelector(s),fmt=v=>Math.round(v).toLocaleString("en-US")+" جنيه";
+document.querySelectorAll(".name").forEach(e=>e.textContent=SHOP.name);
+$("#addr").textContent=SHOP.address;$("#hours").textContent=SHOP.hours;$("#phone").textContent=SHOP.whatsapp||"لم يُضف بعد";
+function show(t){
+ $(".cars").innerHTML=CARS.map((c,i)=>t&&c.t!==t?"":`<article class="car"><svg viewBox="0 0 220 90" style="color:${c.c}" aria-hidden="true"><use href="#${c.t}"/></svg><h3>${c.n}</h3><p>موديل ${c.y} · ${c.km} كم</p><p class="price">${fmt(c.p)}</p><div><button class="btn" data-book="${i}">احجز معاينة</button><button class="btn ghost" data-calc="${i}">احسب القسط</button></div></article>`).join("");
+ document.querySelectorAll(".filters button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));
+ document.querySelectorAll(".car").forEach(reveal);
+}
+// حركة ظهور العناصر عند الوصول ليها
+const seen=new IntersectionObserver(list=>list.filter(x=>x.isIntersecting).forEach((x,i)=>{
+ const el=x.target;el.style.animationDelay=i*90+"ms";el.classList.add("in");seen.unobserve(el);
+ el.addEventListener("animationend",function done(e){if(e.target===el){el.classList.remove("in");el.removeEventListener("animationend",done)}});
+}),{threshold:.15});
+function reveal(el){seen.observe(el)}
+// عدّاد القسط
+let shown=0,frame;
+function count(to){
+ cancelAnimationFrame(frame);
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches){shown=to;$("#monthly").textContent=fmt(to);return}
+ const from=shown,start=performance.now();
+ (function step(now){const k=Math.max(0,Math.min(1,(now-start)/500));shown=from+(to-from)*k;$("#monthly").textContent=fmt(shown);if(k<1)frame=requestAnimationFrame(step)})(start);
+}
+$(".filters").innerHTML=[["","الكل"],["sedan","سيدان"],["suv","SUV"],["hatch","هاتشباك"]].map(([t,l])=>`<button type="button" data-t="${t}">${l}</button>`).join("");
+$(".filters").onclick=e=>{if(e.target.dataset.t!==undefined)show(e.target.dataset.t)};
+$("#want").innerHTML=CARS.map(c=>`<option>${c.n} (${c.y})</option>`).join("");
+$(".cars").onclick=e=>{const d=e.target.dataset;
+ if(d.book){$("#want").selectedIndex=+d.book;$("#contact").scrollIntoView()}
+ if(d.calc){const p=CARS[d.calc].p;$("#price").value=p;$("#down").value=Math.round(p*.3);calc();$("#finance").scrollIntoView()}};
+function calc(){
+ const p=+$("#price").value,d=+$("#down").value,y=+$("#years").value,r=+$("#rate").value/100,loan=p-d;
+ if(loan<=0||d<0||r<0){cancelAnimationFrame(frame);$("#monthly").textContent="—";$("#total").textContent="المقدم لازم يكون أقل من سعر السيارة.";return}
+ const all=loan*(1+r*y);count(all/(y*12));$("#total").textContent="إجمالي المدفوع مع المقدم: "+fmt(all+d);
+}
+$("#calc").oninput=calc;$("#calc").onsubmit=e=>e.preventDefault();
+$("#book").onsubmit=e=>{e.preventDefault();
+ const m=`مساء الخير، أنا ${$("#who").value}. عايز أعاين ${$("#want").value}${$("#day").value?" يوم "+$("#day").value:""}.`;
+ $("#msg").textContent=m;$("#out").hidden=false;
+ if(SHOP.whatsapp){$("#wa").href=`https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(m)}`;$("#wa").hidden=false}};
+$("#copy").onclick=()=>navigator.clipboard.writeText($("#msg").textContent).then(()=>$("#copy").textContent="اتنسخت").catch(()=>getSelection().selectAllChildren($("#msg")));
+show("");calc();
+document.querySelectorAll("section h2,.panel").forEach(reveal);
+</script>
+
+</body>
+</html>
